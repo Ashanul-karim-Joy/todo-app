@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>My Tasks</h1>
+      <p class="subtitle">Plan your day, one task at a time.</p>
+      <p class="date" id="today"></p>
+    </header>
+
+    <!-- novalidate: our JavaScript checks the input -->
+    <form id="task-form" novalidate>
+      <label class="visually-hidden" for="task-input">New task</label>
+      <div class="form-row">
+        <input type="text" id="task-input" placeholder="What do you need to do?"
+          maxlength="120" autocomplete="off" aria-describedby="form-error">
+        <button type="submit" class="button">Add</button>
+      </div>
+      <p id="form-error" class="form-error" aria-live="polite"></p>
+    </form>
+
+    <div id="progress" class="progress" hidden>
+      <p id="count" aria-live="polite"></p>
+      <div id="progress-bar" class="progress-bar" role="progressbar"
+        aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- loading, error, empty and "all done" messages -->
+    <div id="status" aria-live="polite"></div>
+
+    <ul id="task-list" class="task-list"></ul>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
